@@ -219,11 +219,11 @@ Minimum one paragraph each.
 
 This is an evaluation of the pipeline you generated at the beginning of the learning module. Provide full sentences and thoughtful rationale.
 
-Model used:
+Model used:ChatGPT Pro
 
-Date generated:
+Date generated: 9/14/2026
 
-Exact prompt:
+Exact prompt: "Write a complete short-read SNP calling pipeline for a haploid fungal genome, starting from paired FASTQ and ending at a filtered VCF"
 
 Minimum one paragraph each.
 
