@@ -10,9 +10,9 @@ Welcome to the EPP622-2026-SNPCalling wiki!
 
 Sydney Reeves
 
-Server: -
+Server: - /lustre/isaac24/proj/UTK0505/sydareev
 
-Repository URL: -
+Repository URL: https://github.com/sydareev/EPP622-2026-SNPCalling/wiki
 
 ## Setup
 
