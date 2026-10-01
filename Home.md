@@ -1,6 +1,6 @@
 Welcome to the EPP622-2026-SNPCalling wiki!
 
-# Lab Notebook Wiki — Template
+# Lab Notebook Wiki 
 
 **Instructions:** Copy each the template to your own github wiki. You are welcome to break into multiple pages if that makes it easier for you, just keep all the sections.
 
@@ -8,7 +8,7 @@ Welcome to the EPP622-2026-SNPCalling wiki!
 
 **Each command needs a comment.** What are you running and why? No need to be too long, but something like "Running FastQC to check the quality of the reads."
 
-Your Name: -
+Sydney Reeves
 
 Server: -
 
