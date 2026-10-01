@@ -219,7 +219,7 @@ Minimum one paragraph each.
 
 This is an evaluation of the pipeline you generated at the beginning of the learning module. Provide full sentences and thoughtful rationale.
 
-Model used:ChatGPT Pro
+Model used: ChatGPT Pro
 
 Date generated: 9/14/2026
 
