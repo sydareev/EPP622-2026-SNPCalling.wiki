@@ -2,8 +2,6 @@ Welcome to the EPP622-2026-SNPCalling wiki!
 
 # Lab Notebook Wiki 
 
-**Instructions:** Copy each the template to your own github wiki. You are welcome to break into multiple pages if that makes it easier for you, just keep all the sections.
-
 **Every command must be copy-pasteable and complete.** Not `ran fastp on the samples`. The actual command, with the actual arguments, in a formatted code block.
 
 **Each command needs a comment.** What are you running and why? No need to be too long, but something like "Running FastQC to check the quality of the reads."
@@ -19,7 +17,15 @@ Repository URL: https://github.com/sydareev/EPP622-2026-SNPCalling/wiki
 Create directory and symbolically link provided files.
 
 ```bash
-commands
+## Setup
+
+I created a directory for the Test 2 analysis within my EPP622 analyses directory and created separate subdirectories for each major step of the SNP-calling pipeline.
+
+```bash
+cd /lustre/isaac24/proj/UTK0505/sydareev/analyses
+mkdir test2
+cd test2
+mkdir 01_fastqc 02_fastp 03_bwamem2 04_bcftools 05_filtering 06_evaluation
 ```
 
 ## Step 1: Quality Control (FastQC + MultiQC)
