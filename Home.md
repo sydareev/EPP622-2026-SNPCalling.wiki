@@ -26,6 +26,15 @@ cd /lustre/isaac24/proj/UTK0505/sydareev/analyses
 mkdir test2
 cd test2
 mkdir 01_fastqc 02_fastp 03_bwamem2 04_bcftools 05_filtering 06_evaluation
+
+## The analysis directory is:
+
+    /lustre/isaac24/proj/UTK0505/sydareev/analyses/test2
+
+## I then symbolically linked the provided raw paired-end FASTQ files into the 01_fastqc directory. Symbolic links allow the provided read files to be accessed without creating additional copies.
+
+    cd /lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/01_fastqc
+    ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*.fastq.gz .
 ```
 
 ## Step 1: Quality Control (FastQC + MultiQC)
