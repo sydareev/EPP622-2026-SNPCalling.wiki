@@ -41,10 +41,10 @@ mkdir 01_fastqc 02_fastp 03_bwamem2 04_bcftools 05_filtering 06_evaluation
 Comments 
 
 ```
-## Activated the snps Conda environment, which contains FastQC and MultiQC.
+## Activated the snps environment
 conda activate snps
 
-## Ran FastQC on all raw paired-end FASTQ files.
+## Ran FastQC on all raw reads.
 fastqc *.fastq.gz
 
 ## Combined the eight FastQC reports into one MultiQC report.
