@@ -19,7 +19,7 @@ Create directory and symbolically link provided files.
 ```bash
 ## Setup
 
-I created a directory for the Test 2 analysis within my EPP622 analyses directory and created separate subdirectories for each major step of the SNP-calling pipeline.
+## I created a directory for the Test 2 analysis within my EPP622 analyses directory and created separate subdirectories for each major step of the SNP-calling pipeline.
 
 ```bash
 cd /lustre/isaac24/proj/UTK0505/sydareev/analyses
