@@ -87,7 +87,44 @@ ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc
 Comments 
 
 ```
-commands
+## I symbolically linked the provided raw paired-end FASTQ files into the 02_fastp directory.
+
+ln -s /lustre/isaac24/proj/UTK0505/test2/reads/*.fastq.gz .
+
+## I created fastq.sh based on the fastp loop used in the class lab. I added --trim_poly_g because the simulated reads require poly-G tail trimming.
+
+for R1 in *R1.fastq.gz
+do
+    basename=$(echo "$R1" | sed 's/_R1.fastq.gz//')
+    echo $R1
+    echo $basename
+
+    fastp   --in1 ${basename}_R1.fastq.gz \
+        --out1 ${basename}_R1.trimmed.fastq.gz \
+        --in2 ${basename}_R2.fastq.gz \
+        --out2 ${basename}_R2.trimmed.fastq.gz \
+        --detect_adapter_for_pe \
+        --trim_poly_g \
+        --thread 2 \
+        --json ${basename}.fastp.json \
+        --html ${basename}.fastp.html
+
+done
+
+## I ran the fastp script.
+
+bash fastq.sh
+
+## I created directories for the FastQC results from the trimmed reads and ran FastQC on all eight trimmed FASTQ files.
+
+mkdir trimmed_fastqc
+fastqc *.trimmed.fastq.gz -o trimmed_fastqc
+
+## I ran MultiQC from the trimmed_fastqc directory so the report contained only the trimmed-read FastQC results and did not include the fastp JSON files.
+
+cd trimmed_fastqc
+multiqc .
+cd ..
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
