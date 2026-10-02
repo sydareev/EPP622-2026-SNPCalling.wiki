@@ -103,16 +103,16 @@ This gives the total reads, then the total bases, then the average read length f
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/02_fastp/trimmed_fastqc/multiqc_report.html`
 
 For each sample, report R1 + R2. Use the reference genome size above to calculate coverage.
 
-| Sample | Reads before | Reads after | Mean length before | Mean length after |
-| --- | --- | --- | --- | --- |
-| A | \- | \- | \- | \- |
-| B | \- | \- | \- | \- |
-| C | \- | \- | \- | \- |
-| D | \- | \- | \- | \- |
+| **Sample** | **Reads before** | **Reads after** | **Mean length before** | **Mean length after** |
+| ---------- | ---------------- | --------------- | ---------------------- | --------------------- |
+| A          | 1,609,300        | 1,609,300       | 150.0                  | 150.0                 |
+| B          | 321,860          | 321,860         | 150.0                  | 150.0                 |
+| C          | 1,609,300        | 1,577,258       | 150.0                  | 125.9                 |
+| D          | 1,609,300        | 1,609,300       | 150.0                  | 150.0                 |
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
