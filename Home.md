@@ -64,17 +64,17 @@ This gives the total reads, then the total bases, then the average read length f
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/01_fastqc/multiqc_report.html`
 
 One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
 For each sample, report R1 + R2.
 
-| Sample | Total reads | Total bases | Quality issues? |
-| --- | --- | --- | --- |
-| A | \- | \- | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| **Sample** | **Total reads** | **Total bases** | **Quality issues?** |
+| ---------- | --------------- | --------------- | ------------------- |
+| A          | 1,609,300       | 241,395,000     | Problem free        |
+| B          | 321,860         | 48,279,000      | Low coverage        |
+| C          | 1,609,300       | 241,395,000     | Adapter and polyG issues |
+| D          | 1,609,300       | 241,395,000     | Low quality         |
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
