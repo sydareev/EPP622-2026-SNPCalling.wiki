@@ -17,8 +17,6 @@ Repository URL: https://github.com/sydareev/EPP622-2026-SNPCalling/wiki
 Create directory and symbolically link provided files.
 
 ```bash
-## Setup
-
 ## I created a directory for the Test 2 analysis within my EPP622 analyses directory and created separate subdirectories for each major step of the SNP-calling pipeline.
 
 
