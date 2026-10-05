@@ -310,11 +310,11 @@ bcftools stats report path and name for gentle filtering: `_______`
 
 bcftools stats report path and name: for stringent filtering: `_______`
 
-| VCF | number of SNPs |
-| --- | --- |
-| raw | \- |
-| gentle | \- |
-| stringent | \- |
+| **VCF**   | **Sample A** | **Sample B** | **Sample C** | **Sample D** |
+| --------- | ------------ | ------------ | ------------ | ------------ |
+| raw       | 4,853        | 3,944        | 4,840        | 4,757        |
+| gentle    | 4,825        | 1,510        | 4,782        | 4,503        |
+| stringent | 4,724        | 54           | 4,552        | 4,223        |
 
 ## Step 6: Evaluation Against the Truth Set
 
