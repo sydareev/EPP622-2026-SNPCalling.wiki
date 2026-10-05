@@ -295,20 +295,38 @@ Gentle: exclude variants with a QUAL less than 20 or less than 5 total read dept
 Stringent: exclude variants with a QUAL less than 30 or less than 10 total read depth across all samples or a site level mapping quality (root mean square) of less than 40
 
 ```bash
-#filtering gentle
-#filtering stringent
+for bcf in *.raw.bcf
+do
+    SAMPLE="${bcf%.raw.bcf}"
+    bcftools filter -e 'QUAL<20 || INFO/DP<5' -Ob -o ${SAMPLE}.gentle.bcf $bcf
+done
+
+for bcf in *.raw.bcf
+do
+    SAMPLE="${bcf%.raw.bcf}"
+    bcftools filter -e 'QUAL<30 || INFO/DP<10 || INFO/MQ<40' -Ob -o ${SAMPLE}.stringent.bcf $bcf
+done
 ```
 
 ```bash
-# bcftools stats on gentle
-# bcftools stats on stringent
+for bcf in *.gentle.bcf
+do
+    SAMPLE="${bcf%.gentle.bcf}"
+    bcftools stats $bcf > ${SAMPLE}.gentle.stats.txt
+done
+
+for bcf in *.stringent.bcf
+do
+    SAMPLE="${bcf%.stringent.bcf}"
+    bcftools stats $bcf > ${SAMPLE}.stringent.stats.txt
+done
 ```
 
 ### Results
 
-bcftools stats report path and name for gentle filtering: `_______`
+bcftools stats report path and name for gentle filtering: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/Sample_A.gentle.stats.txt, /lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/Sample_B.gentle.stats.txt, /lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/Sample_C.gentle.stats.txt, /lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/Sample_D.gentle.stats.txt`
 
-bcftools stats report path and name: for stringent filtering: `_______`
+bcftools stats report path and name: for stringent filtering: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/Sample_A.stringent.stats.txt, /lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/Sample_B.stringent.stats.txt, /lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/Sample_C.stringent.stats.txt, /lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/Sample_D.stringent.stats.txt`
 
 | **VCF**   | **Sample A** | **Sample B** | **Sample C** | **Sample D** |
 | --------- | ------------ | ------------ | ------------ | ------------ |
