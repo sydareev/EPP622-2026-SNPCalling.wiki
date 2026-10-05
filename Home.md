@@ -144,12 +144,12 @@ MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/te
 
 For each sample, report R1 + R2. Use the reference genome size above to calculate coverage.
 
-| **Sample** | **Reads before** | **Reads after** | **Mean length before** | **Mean length after** |
-| ---------- | ---------------- | --------------- | ---------------------- | --------------------- |
-| A          | 1,609,300        | 1,609,300       | 150.0                  | 150.0                 |
-| B          | 321,860          | 321,860         | 150.0                  | 150.0                 |
-| C          | 1,609,300        | 1,577,258       | 150.0                  | 125.9                 |
-| D          | 1,609,300        | 1,609,300       | 150.0                  | 150.0                 |
+| **Sample** | **Reads before** | **Reads after** | **Mean length before** | **Mean length after** | **Coverage** |
+| ---------- | ---------------- | --------------- | ---------------------- | --------------------- | ------------ |
+| A          | 1,609,300        | 1,609,300       | 150.0                  | 150.0                 | 20.0x        |
+| B          | 321,860          | 321,860         | 150.0                  | 150.0                 | 4.0x         |
+| C          | 1,609,300        | 1,577,258       | 150.0                  | 125.9                 | 16.4x        |
+| D          | 1,609,300        | 1,609,300       | 150.0                  | 150.0                 | 20.0x        |
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
