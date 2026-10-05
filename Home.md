@@ -125,6 +125,10 @@ fastqc *.trimmed.fastq.gz -o trimmed_fastqc
 cd trimmed_fastqc
 multiqc .
 cd ..
+
+## I calculated the size of the reference genome from the FASTA index for use in calculating coverage.
+
+awk '{sum += $2} END {print sum}' /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa.fai
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
