@@ -157,8 +157,7 @@ For each sample, report R1 + R2. Use the reference genome size above to calculat
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
-### Commands
-Comments 
+### Commands 
 
 ```
 ## I symbolically linked the trimmed paired-end FASTQ files from the fastp analysis into the 03_bwamem2 directory.
