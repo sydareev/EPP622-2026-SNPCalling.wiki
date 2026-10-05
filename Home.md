@@ -161,20 +161,67 @@ For each sample, report R1 + R2. Use the reference genome size above to calculat
 Comments 
 
 ```
-commands
+## I symbolically linked the trimmed paired-end FASTQ files from the fastp analysis into the 03_bwamem2 directory.
+
+ln -s ../02_fastp/*.trimmed.fastq.gz .
+
+## I symbolically linked the provided reference genome and its index files into the 03_bwamem2 directory.
+
+ln -s /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa* .
+
+## I aligned each pair of trimmed reads to the sacCer3 reference genome with bwa-mem2, sorted the alignments with samtools, and indexed each sorted BAM file.
+
+for R1 in *_R1.trimmed.fastq.gz
+do
+    R2="${R1/_R1/_R2}"
+    SAMPLE="${R1##*/}"
+    SAMPLE="${SAMPLE%_R1.trimmed.fastq.gz}"
+
+    bwa-mem2 mem sacCer3.fa -t 2 $R1 $R2 | samtools sort -@ 2 -o $SAMPLE.sorted.bam -
+    samtools index "$SAMPLE.sorted.bam"
+done
+
+## I used samtools flagstat to examine the mapping statistics for each alignment.
+
+for bam in *.sorted.bam
+do
+    echo "===== $bam ====="
+    samtools flagstat $bam
+done
+
+## I calculated the mean depth across the reference genome for each sample.
+
+for bam in *.sorted.bam
+do
+    echo -n "$bam: "
+    samtools depth -a $bam | awk '{sum+=$3; n++} END {print sum/n}'
+done
+
+## I generated samtools flagstat and stats files for each alignment for use with MultiQC.
+
+for bam in *.sorted.bam
+do
+    SAMPLE="${bam%.sorted.bam}"
+    samtools flagstat $bam > ${SAMPLE}.flagstat.txt
+    samtools stats $bam > ${SAMPLE}.stats.txt
+done
+
+## I combined the samtools results into a MultiQC report.
+
+multiqc .
 ```
 
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/03_bwamem2/multiqc_report.html`
 
-| Sample | % mapped | % properly paired | Mean depth |
-| --- | --- | --- | --- |
-| A | \- | \- | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| **Sample** | **% mapped** | **% properly paired** | **Mean depth** |
+| ---------- | ------------ | --------------------- | -------------- |
+| A          | 100.00%      | 100.00%               | 20.00x         |
+| B          | 100.00%      | 100.00%               | 4.00x          |
+| C          | 100.00%      | 100.00%               | 16.44x         |
+| D          | 100.00%      | 100.00%               | 19.13x         |
 
 ## Step 4: Variant Calling (bcftools mpileup + call)
 
