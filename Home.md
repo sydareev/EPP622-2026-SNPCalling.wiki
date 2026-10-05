@@ -226,15 +226,63 @@ MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/te
 
 ### Commands
 
-Comments 
 
 ```
-commands
+## I symbolically linked the sorted BAM files and their indexes from the alignment step into the 04_bcftools directory.
+
+ln -s ../03_bwamem2/*.sorted.bam .
+ln -s ../03_bwamem2/*.sorted.bam.bai .
+
+## I symbolically linked the reference genome and its FASTA index into the 04_bcftools directory.
+
+ln -s /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa .
+ln -s /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa.fai .
+
+## I used bcftools mpileup separately for each sample to generate pileup BCF files.
+
+for bam in *.sorted.bam
+do
+    SAMPLE="${bam%.sorted.bam}"
+
+    bcftools mpileup \
+        -f sacCer3.fa \
+        -a AD,ADF,ADR,DP,SP \
+        -q 5 \
+        -d 250 \
+        -Ou \
+        -o ${SAMPLE}.pileup.bcf \
+        $bam
+done
+
+## I called variants independently for each sample using bcftools call.
+
+for bcf in *.pileup.bcf
+do
+    SAMPLE="${bcf%.pileup.bcf}"
+
+    bcftools call \
+        -m \
+        -v \
+        -Ob \
+        -o ${SAMPLE}.raw.bcf \
+        $bcf
+done
+
+## I generated a bcftools stats report for the raw variant calls from each sample.
+
+for bcf in *.raw.bcf
+do
+    SAMPLE="${bcf%.raw.bcf}"
+    bcftools stats $bcf > ${SAMPLE}.raw.stats.txt
+done
 ```
 
 ### Results
 
-bcftools stats report path and name: `_______`
+bcftools stats report path and name: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/04_bcftools/Sample_A.raw.stats.txt
+/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/04_bcftools/Sample_B.raw.stats.txt
+/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/04_bcftools/Sample_C.raw.stats.txt
+/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/04_bcftools/Sample_D.raw.stats.txt`
 
 ## Step 5: Filtering (bcftools filter)
 
