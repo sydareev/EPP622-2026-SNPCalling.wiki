@@ -761,6 +761,26 @@ IGV screenshot:
 
 Figure 3. IGV visualization of Sample B at NC_001133.9:214115. Three reads cover the position, but only the G-supporting read passes the mapping-quality threshold used during SNP calling.
 
+### False Positive 2: Sample B
+
+Sample: B (low coverage)  
+Chromosome: NC_001134.8  
+Position: 14817  
+Reference allele: T  
+Incorrectly called alternate allele: A  
+Called genotype: 1/1 (A/A)  
+Variant calling result: False positive
+
+Explanation:
+
+This false positive occurred at position 14817 on chromosome NC_001134.8 in Sample B. The variant caller incorrectly identified a T/A SNP and assigned a homozygous alternate genotype (1/1). Examination of the aligned reads revealed that only one read covered this position, supporting the alternate allele A. Although this read passed the mapping-quality threshold, the SNP was assigned a low quality score of 5.8. Because the variant was supported by only a single read, there was insufficient evidence to confidently distinguish a true SNP from a sequencing error. This demonstrates how extremely low sequencing coverage can produce false-positive SNP calls when individual sequencing errors are interpreted as genuine variants.
+
+IGV screenshot: 
+<img width="1536" height="710" alt="Sample_B_FP_14817" src="https://github.com/user-attachments/assets/fe7e98b7-7af4-4d92-9747-86134a3e3eec" />
+
+
+Figure 4. IGV visualization of Sample B at NC_001134.8:14817. Only one aligned read covers the position, supporting the alternate allele A rather than the reference allele T.
+
 
 ## AI Analysis - Pipeline Audit
 
