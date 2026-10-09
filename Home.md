@@ -702,6 +702,24 @@ Minimum one paragraph each.
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
+         ### False Negative 1: Sample B
+
+Sample: B (low coverage)  
+Chromosome: NC_001133.9  
+Position: 8027  
+Reference allele: A  
+Alternate allele: G  
+True genotype: 0/1 (heterozygous)  
+Variant calling result: No SNP called
+
+Explanation:
+
+This false negative occurred at position 8027 on chromosome NC_001133.9 in Sample B. Although the truth set identifies this position as a heterozygous A/G SNP, the variant caller failed to identify the variant. Examination of the aligned reads revealed that only three reads covered this position, all of which supported the reference allele A. No reads supported the alternate allele G. This suggests that low sequencing coverage resulted in allelic dropout, leaving the variant caller without evidence of the alternate allele. Consequently, the true SNP was not identified.
+
+IGV screenshot: <img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/1132997b-ea42-4478-b432-af4c46fa1171" />
+
+Figure 1. IGV visualization of Sample B at NC_001133.9:8027. Three aligned reads support the reference allele A, while no reads support the alternate allele G.
+
 
 ## AI Analysis - Pipeline Audit
 
