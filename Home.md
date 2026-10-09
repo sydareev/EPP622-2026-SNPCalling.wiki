@@ -722,6 +722,26 @@ IGV screenshot:
 Figure 1. IGV visualization of Sample B at NC_001133.9:8027. Three aligned reads support the reference allele A, while no reads support the alternate allele G.
 
 
+### False Negative 2: Sample B
+
+Sample: B (low coverage)  
+Chromosome: NC_001133.9  
+Position: 21662  
+Reference allele: C  
+Alternate allele: G  
+True genotype: 0/1 (heterozygous)  
+Variant calling result: No SNP called
+
+Explanation:
+
+This false negative occurred at position 21662 on chromosome NC_001133.9 in Sample B. Although the truth set identifies this position as a heterozygous C/G SNP, the variant caller failed to identify the variant. Examination of the aligned reads revealed that only three reads covered this position. Two reads supported the reference allele C, while one supported the alternate allele G. Unlike the first false negative, the alternate allele was present in the sequencing data, but the low coverage provided limited evidence for the variant. This likely prevented the variant caller from confidently identifying the SNP.
+
+IGV screenshot: 
+
+Figure 2. IGV visualization of Sample B at NC_001133.9:21662. Three aligned reads cover the position, with two supporting the reference allele C and one supporting the alternate allele G.
+<img width="1536" height="710" alt="Sample_B_FN_21662" src="https://github.com/user-attachments/assets/cf0e881c-b1dc-4624-813b-70a774e03ee9" />
+
+
 ## AI Analysis - Pipeline Audit
 
 This is an evaluation of the pipeline you generated at the beginning of the learning module. Provide full sentences and thoughtful rationale.
