@@ -699,6 +699,9 @@ Minimum one paragraph each.
 
 > How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
 
+The four samples differed in both sequencing read count and read quality, which affected the accuracy of SNP calling. Samples A, C, and D each began with 1,609,300 reads, while Sample B contained only 321,860 reads. This resulted in lower sequencing coverage for Sample B compared to Sample A. Low coverage increases the likelihood of false negatives because there may be insufficient reads supporting an alternate allele for the variant caller to identify a true SNP. Although Samples A, C, and D had the same initial read count, their sequencing quality differed. Sample C contained adapter and poly-G contamination, which required trimming and reduced its effective coverage. Sample D contained low-quality base calls, increasing the chance that sequencing errors could be mistaken for genuine SNPs. Despite having relatively high coverage, Sample D produced 25 false-positive SNP calls, compared to zero in Sample A. These results demonstrate that read count determines the amount of evidence available for identifying variants, while read quality influences the reliability of that evidence.&#x20;
+
+
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
