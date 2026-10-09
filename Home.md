@@ -716,7 +716,7 @@ Explanation:
 
 This false negative occurred at position 8027 on chromosome NC_001133.9 in Sample B. Although the truth set identifies this position as a heterozygous A/G SNP, the variant caller failed to identify the variant. Examination of the aligned reads revealed that only three reads covered this position, all of which supported the reference allele A. No reads supported the alternate allele G. This suggests that low sequencing coverage resulted in allelic dropout, leaving the variant caller without evidence of the alternate allele. Consequently, the true SNP was not identified.
 
-IGV screenshot: <img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/1132997b-ea42-4478-b432-af4c46fa1171" />
+IGV screenshot: <img src="<img width="1917" height="1078" alt="Screenshot 2026-10-09 135048" src="https://github.com/user-attachments/assets/12c560e2-940d-45f2-a55b-495ec7ab5b9b" />" width="700">
 
 Figure 1. IGV visualization of Sample B at NC_001133.9:8027. Three aligned reads support the reference allele A, while no reads support the alternate allele G.
 
