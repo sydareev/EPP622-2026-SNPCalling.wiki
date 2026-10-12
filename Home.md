@@ -802,11 +802,11 @@ Minimum one paragraph each.
 
 > Three things it got right.
 
-The AI-generated pipeline correctly included severa; steps in the SNP-calling process. First, it used fastp to trim and quality-filter paired-end sequencing reads before alignment, which helps remove unreliable sequencing data. Second, it used BWA to align the trimmed reads to the reference genome and samtools to sort and index the resulting BAM files. Third, it used bcftools to identify variants and applied additional filtering to remove low-confidence SNP calls. Overall, the AI followed the general order of the SNP-calling pipeline we learned in class.
+The AI-generated pipeline correctly included several steps in the SNP-calling process. First, it used fastp to trim and quality-filter paired-end sequencing reads before alignment, which helps remove unreliable sequencing data. Second, it used BWA to align the trimmed reads to the reference genome and samtools to sort and index the resulting BAM files. Third, it used bcftools to identify variants and applied additional filtering to remove low-confidence SNP calls. Overall, the AI followed the general order of the SNP-calling pipeline we learned in class.
 
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
 
-Before using the AI-generated pipeline I would want to better understand how it selected the filtering thresholds, particularly the minimum read depth of 10. I would also want to learn more about joint variant calling and how operates differently from calling variants separately for each sample. Finally, I would want a better understanding of the minor allele frequency threshold of 0.05 and how applying this filter affects the identification of rare SNPs.
+Before using the AI-generated pipeline I would want to better understand how it selected the filtering thresholds, particularly the minimum read depth of 10. I would also want to learn more about joint variant calling and how it operates differently from calling variants separately for each sample. Finally, I would want a better understanding of the minor allele frequency threshold of 0.05 and how applying this filter affects the identification of rare SNPs.
 
 
 > How specifically would you assess the results of this pipeline for accuracy?
