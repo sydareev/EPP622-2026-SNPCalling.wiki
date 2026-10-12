@@ -802,15 +802,16 @@ Minimum one paragraph each.
 
 > Three things it got right.
 
-The AI-generated pipeline correctly included several important steps necessary for SNP calling. First, it used fastp to trim and quality-filter paired-end sequencing reads before alignment. Second, it aligned the trimmed reads to a reference genome using BWA and sorted and indexed the resulting BAM files using samtools. Third, it used bcftools for variant calling and included additional filtering steps to remove low-confidence SNPs. These steps were consistent with the general workflow we learned in class.
+The AI-generated pipeline correctly included severa; steps in the SNP-calling process. First, it used fastp to trim and quality-filter paired-end sequencing reads before alignment, which helps remove unreliable sequencing data. Second, it used BWA to align the trimmed reads to the reference genome and samtools to sort and index the resulting BAM files. Third, it used bcftools to identify variants and applied additional filtering to remove low-confidence SNP calls. Overall, the AI followed the general order of the SNP-calling pipeline we learned in class.
 
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
 
-Before using this pipeline, I would want to better understand how the filtering thresholds were selected, particularly the minimum read depth of 10, since our assignment demonstrated that stringent filtering can eliminate genuine SNPs in low-coverage samples. I would also want to understand the implications of joint variant calling compared to calling variants separately for each sample, as we did in class. Finally, I would want to learn more about the minor allele frequency threshold of 0.05 and how it might affect the identification of rare variants in a population.
+Before using the AI-generated pipeline I would want to better understand how it selected the filtering thresholds, particularly the minimum read depth of 10. I would also want to learn more about joint variant calling and how operates differently from calling variants separately for each sample. Finally, I would want a better understanding of the minor allele frequency threshold of 0.05 and how applying this filter affects the identification of rare SNPs.
+
 
 > How specifically would you assess the results of this pipeline for accuracy?
 
-I would assess the accuracy of this pipeline by comparing its SNP calls against a known truth set, similar to the evaluation performed in our assignment. I would calculate true positives, false positives, and false negatives, then use those values to determine precision, recall, and F1 scores. I would also compare results before and after filtering to determine whether the filters improved accuracy or removed genuine variants. Finally, I would examine selected false positives and false negatives in IGV to investigate the specific reasons for incorrect calls.
+I would assess the accuracy of the AI-generated pipeline by comparing its SNP calls against a known set, like we did in this assignment. I would identify the number of true positives, false positives, and false negatives, then use these values to calculate precision, recall, and F1 scores. I would also compare the results before and after filtering to determine whether the filters improved accuracy or removed real SNPs. Finally, I would use IGV to examine individual false-positive and false-negative calls to better understand why the pipeline produced incorrect results.
 
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
 
@@ -818,4 +819,4 @@ I would assess the accuracy of this pipeline by comparing its SNP calls against 
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
 
-The labs taught me that understanding the purpose of each step in a SNP-calling pipeline is necessary for evaluating AI-generated code. Working with FastQC, fastp, BWA, samtools, and bcftools helped me understand how sequencing quality, alignment, variant calling, and filtering influence the final results. Most importantly, the assignment demonstrated that applying stricter filtering thresholds does not necessarily improve accuracy. Without completing the labs, I would not have recognized how the AI-generated pipeline's depth and quality thresholds could negatively affect SNP detection, particularly in samples with low coverage.
+The labs gave me an understanding of each step of the SNP-calling pipeline rather than just running the commands without knowing. Working with FastQC, fastp, BWA, samtools, and bcftools helped me understand how read quality, alignment, variant calling, and filtering affect the final results. Additionally, I learned that stricter filtering does not always produce more accurate results. This assignment illustrated how filtering thresholds can remove genuine SNPs, especially when sequencing coverage is low. Having this knowledge allowed me to recognize potential problems with the filtering parameters selected by the AI-generated pipeline.
