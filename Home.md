@@ -797,8 +797,10 @@ The four samples differed in both sequencing read count and read quality, which 
 Filtering can improve SNP-calling accuracy by removing low-confidence variants, but it can also eliminate real SNPs and increase the number of false negatives. The effectiveness of filtering varied between samples depending on their original sequencing quality issues. Sample A contained no false positives before filtering, so applying additional filters only increased the number of false negatives. Sample B had low sequencing coverage, making stringent filtering terrible. Gentle filtering eliminated all 210 false positives, but it also increased false negatives from 1,266 to 3,490. Stringent filtering was even more damaging, leaving only 54 true SNPs. Sample C contained adapter and poly-G contamination, and filtering eliminated its two false positives but also increased false negatives. Sample D contained low-quality sequencing reads, and gentle filtering reduced false positives from 25 to 1 while increasing false negatives from 268 to 498. These results demonstrate that filtering is beneficial when removing unreliable SNP calls is more important than retaining every genuine variant. However, filtering can be bad when thresholds are too restrictive for the available sequencing data, particularly in samples with low coverage. The appropriate level of filtering depends on whether minimizing false positives or minimizing false negatives is more important for the analysis.
 
 
+
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
-         ### False Negative 1: Sample B
+
+### False Negative 1: Sample B
 
 Sample: B (low coverage)  
 Chromosome: NC_001133.9  
@@ -812,17 +814,16 @@ Explanation:
 
 This false negative occurred at position 8027 on chromosome NC_001133.9 in Sample B. Although the truth set identifies this position as a heterozygous A/G SNP, the variant caller failed to identify the variant. Examination of the aligned reads revealed that only three reads covered this position, all of which supported the reference allele A. No reads supported the alternate allele G. This suggests that low sequencing coverage resulted in allelic dropout, leaving the variant caller without evidence of the alternate allele. Consequently, the true SNP was not identified.
 
-IGV screenshot: 
+IGV screenshot:
 <img width="1536" height="710" alt="Sample_B_FN_8027" src="https://github.com/user-attachments/assets/8483d8b5-bdef-4c63-8e6e-33fe3b88533e" />
 
 Figure 1. IGV visualization of Sample B at NC_001133.9:8027. Three aligned reads support the reference allele A, while no reads support the alternate allele G.
-
 
 ### False Negative 2: Sample B
 
 Sample: B (low coverage)  
 Chromosome: NC_001133.9  
-Position: 21662  
+Position: 56113  
 Reference allele: C  
 Alternate allele: G  
 True genotype: 0/1 (heterozygous)  
@@ -830,52 +831,55 @@ Variant calling result: No SNP called
 
 Explanation:
 
-This false negative occurred at position 21662 on chromosome NC_001133.9 in Sample B. Although the truth set identifies this position as a heterozygous C/G SNP, the variant caller failed to identify the variant. Examination of the aligned reads revealed that only three reads covered this position. Two reads supported the reference allele C, while one supported the alternate allele G. Unlike the first false negative, the alternate allele was present in the sequencing data, but the low coverage provided limited evidence for the variant. This likely prevented the variant caller from confidently identifying the SNP.
+This false negative occurred at position 56113 on chromosome NC_001133.9 in Sample B. Although the truth set identifies this position as a heterozygous C/G SNP, the variant caller failed to identify the variant. Examination of the aligned reads revealed that only two reads covered this position, both of which supported the reference allele C. No reads supported the alternate allele G. This suggests that low sequencing coverage resulted in allelic dropout, leaving the variant caller without evidence of the alternate allele. Consequently, the true SNP was not identified.
 
-IGV screenshot: <img width="1536" height="710" alt="Sample_B_FN_21662" src="https://github.com/user-attachments/assets/cf0e881c-b1dc-4624-813b-70a774e03ee9" />
+IGV screenshot:
+<img width="1536" height="710" alt="Sample_B_FN_56113" src="https://github.com/user-attachments/assets/be846817-c97a-4f1b-a60e-76a27e386740" />
 
 
-Figure 2. IGV visualization of Sample B at NC_001133.9:21662. Three aligned reads cover the position, with two supporting the reference allele C and one supporting the alternate allele G.
+Figure 2. IGV visualization of Sample B at NC_001133.9:56113. Two aligned reads support the reference allele C, while no reads support the alternate allele G.
 
 ### False Positive 1: Sample B
 
 Sample: B (low coverage)  
-Chromosome: NC_001133.9  
-Position: 214115  
+Chromosome: NC_001136.10  
+Position: 1072495  
 Reference allele: A  
-Incorrectly called alternate allele: G  
-Called genotype: 1/1 (G/G)  
+Incorrectly called alternate allele: T  
+Called genotype: 0/1 (A/T)  
 Variant calling result: False positive
 
 Explanation:
 
-This false positive occurred at position 214115 on chromosome NC_001133.9 in Sample B. The variant caller incorrectly identified an A/G SNP and assigned a homozygous alternate genotype (1/1). Examination of the aligned reads revealed that three reads covered this position, with two supporting the reference allele A and one supporting the alternate allele G. However, when the original mapping-quality threshold of 5 was applied, only the G-supporting read remained. Consequently, the variant caller based its prediction on a single alternate-allele read without qualifying evidence for the reference allele. This demonstrates how low sequencing coverage combined with mapping-quality filtering can contribute to false-positive SNP calls.
+This false positive occurred at position 1072495 on chromosome NC_001136.10 in Sample B. The variant caller incorrectly identified an A/T SNP and assigned a heterozygous genotype (0/1). Examination of the aligned reads revealed that only one read covered this position, supporting the alternate allele T. The SNP was assigned a low quality score of 4.2. Because the variant was supported by only a single read, there was insufficient evidence to confidently distinguish a true SNP from a sequencing error. This demonstrates how extremely low sequencing coverage can contribute to false-positive SNP calls.
 
-IGV screenshot: 
-<img width="1536" height="710" alt="Sample_B_FP_214115" src="https://github.com/user-attachments/assets/61426d15-5b0c-4a52-8344-1ff93fb385a8" />
+IGV screenshot:
+
+<img width="1536" height="710" alt="Sample_B_FP_1072495" src="https://github.com/user-attachments/assets/967c5471-98a9-423b-9114-ba1a98017156" />
 
 
-Figure 3. IGV visualization of Sample B at NC_001133.9:214115. Three reads cover the position, but only the G-supporting read passes the mapping-quality threshold used during SNP calling.
+Figure 3. IGV visualization of Sample B at NC_001136.10:1072495. Only one aligned read covers the position, supporting the alternate allele T rather than the reference allele A.
 
 ### False Positive 2: Sample B
 
 Sample: B (low coverage)  
-Chromosome: NC_001134.8  
-Position: 14817  
-Reference allele: T  
-Incorrectly called alternate allele: A  
-Called genotype: 1/1 (A/A)  
+Chromosome: NC_001136.10  
+Position: 1471213  
+Reference allele: C  
+Incorrectly called alternate allele: G  
+Called genotype: 0/1 (C/G)  
 Variant calling result: False positive
 
 Explanation:
 
-This false positive occurred at position 14817 on chromosome NC_001134.8 in Sample B. The variant caller incorrectly identified a T/A SNP and assigned a homozygous alternate genotype (1/1). Examination of the aligned reads revealed that only one read covered this position, supporting the alternate allele A. Although this read passed the mapping-quality threshold, the SNP was assigned a low quality score of 5.8. Because the variant was supported by only a single read, there was insufficient evidence to confidently distinguish a true SNP from a sequencing error. This demonstrates how extremely low sequencing coverage can produce false-positive SNP calls when individual sequencing errors are interpreted as genuine variants.
+This false positive occurred at position 1471213 on chromosome NC_001136.10 in Sample B. The variant caller incorrectly identified a C/G SNP and assigned a heterozygous genotype (0/1). Examination of the aligned reads revealed that only one read covered this position, supporting the alternate allele G. The SNP was assigned a low quality score of 4.1. Because the variant was supported by only a single read, there was insufficient evidence to confidently distinguish a true SNP from a sequencing error. This demonstrates how extremely low sequencing coverage can contribute to false-positive SNP calls.
 
-IGV screenshot: 
-<img width="1536" height="710" alt="Sample_B_FP_14817" src="https://github.com/user-attachments/assets/fe7e98b7-7af4-4d92-9747-86134a3e3eec" />
+IGV screenshot:
+
+<img width="1536" height="710" alt="Sample_B_FP_1471213" src="https://github.com/user-attachments/assets/e6111cb6-6a4d-4e92-8c9e-1d07e2456880" />
 
 
-Figure 4. IGV visualization of Sample B at NC_001134.8:14817. Only one aligned read covers the position, supporting the alternate allele A rather than the reference allele T.
+Figure 4. IGV visualization of Sample B at NC_001136.10:1471213. Only one aligned read covers the position, supporting the alternate allele G rather than the reference allele C.
 
 
 ## AI Analysis - Pipeline Audit
