@@ -358,22 +358,112 @@ The gentle filtering removed 51 variant records, while stringent filtering remov
 
 These counts represent variant records across the jointly called dataset. The filtering was applied using site-level values across the samples.
 
+
 ## Step 6: Evaluation Against the Truth Set
 
 ### Commands
-
-Link to the provided evaluate_snps_v4.py and truth_snps.vcf. Find the precision, recall and F1 for gently filtered and stringently filtered SNP sets.
 
 ```bash
 ## I symbolically linked the evaluation script and truth SNP set into the 06_evaluation directory.
 
 ln -s /lustre/isaac24/proj/UTK0505/test2/check/evaluate_snps_v4.py .
 ln -s /lustre/isaac24/proj/UTK0505/test2/check/truth_snps.vcf .
+
+## I checked the options available in the evaluation script.
+
+python3 evaluate_snps_v4.py --help
+
+## I symbolically linked the jointly called VCF files from Step 5.
+
+ln -s ../05_filtering/test2_data.*.vcf.gz .
+
+## I evaluated the raw joint SNP calls for all four samples.
+
+python3 evaluate_snps_v4.py \
+    --truth truth_snps.vcf \
+    --calls test2_data.raw.corrected.vcf.gz \
+    --all-samples \
+    --tag raw \
+    --outdir joint_raw
+
+## I evaluated the gently filtered joint SNP calls for all four samples.
+
+python3 evaluate_snps_v4.py \
+    --truth truth_snps.vcf \
+    --calls test2_data.gentle.vcf.gz \
+    --all-samples \
+    --tag gentle \
+    --outdir joint_gentle
+
+## I evaluated the stringently filtered joint SNP calls for all four samples.
+
+python3 evaluate_snps_v4.py \
+    --truth truth_snps.vcf \
+    --calls test2_data.stringent.vcf.gz \
+    --all-samples \
+    --tag stringent \
+    --outdir joint_stringent
 ```
 
 ### Results
 
-Evaluation of the revised joint SNP calls has not yet been completed.
+Each sample was evaluated against the 5,000 SNPs in the provided truth set.
+
+#### SNP Detection
+
+| Sample | Filter | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A | Raw | 4,875 | 0 | 125 | 1.0000 | 0.9750 | 0.9873 |
+| A | Gentle | 4,864 | 0 | 136 | 1.0000 | 0.9728 | 0.9862 |
+| A | Stringent | 4,772 | 0 | 228 | 1.0000 | 0.9544 | 0.9767 |
+| B | Raw | 4,422 | 23 | 578 | 0.9948 | 0.8844 | 0.9364 |
+| B | Gentle | 4,419 | 0 | 581 | 1.0000 | 0.8838 | 0.9383 |
+| B | Stringent | 4,347 | 0 | 653 | 1.0000 | 0.8694 | 0.9301 |
+| C | Raw | 4,871 | 2 | 129 | 0.9996 | 0.9742 | 0.9867 |
+| C | Gentle | 4,865 | 0 | 135 | 1.0000 | 0.9730 | 0.9863 |
+| C | Stringent | 4,772 | 0 | 228 | 1.0000 | 0.9544 | 0.9767 |
+| D | Raw | 4,859 | 15 | 141 | 0.9969 | 0.9718 | 0.9842 |
+| D | Gentle | 4,851 | 1 | 149 | 0.9998 | 0.9702 | 0.9848 |
+| D | Stringent | 4,761 | 0 | 239 | 1.0000 | 0.9522 | 0.9755 |
+
+TP = true positives, FP = false positives, FN = false negatives.
+
+#### Genotyping and Additional Metrics
+
+| Sample | Filter | Recall Het | Recall Hom | Genotype Concordance | Ref Dropout | Allelic Dropout | Indels |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A | Raw | 0.9739 | 0.9765 | 0.9990 | 5 | 77 | 0 |
+| A | Gentle | 0.9712 | 0.9751 | 0.9998 | 1 | 85 | 0 |
+| A | Stringent | 0.9516 | 0.9585 | 1.0000 | 0 | 143 | 0 |
+| B | Raw | 0.8375 | 0.9521 | 0.9156 | 373 | 480 | 0 |
+| B | Gentle | 0.8365 | 0.9521 | 0.9158 | 372 | 483 | 0 |
+| B | Stringent | 0.8216 | 0.9384 | 0.9174 | 359 | 527 | 0 |
+| C | Raw | 0.9729 | 0.9761 | 0.9984 | 8 | 80 | 0 |
+| C | Gentle | 0.9716 | 0.9751 | 0.9986 | 7 | 84 | 0 |
+| C | Stringent | 0.9516 | 0.9585 | 0.9998 | 1 | 143 | 0 |
+| D | Raw | 0.9695 | 0.9751 | 0.9975 | 12 | 90 | 0 |
+| D | Gentle | 0.9672 | 0.9746 | 0.9979 | 10 | 97 | 0 |
+| D | Stringent | 0.9479 | 0.9585 | 0.9981 | 9 | 154 | 0 |
+
+### Interpretation
+
+Sample B had the lowest recall and F1 scores across all three filtering approaches. Its heterozygous SNP recall was also substantially lower than its homozygous SNP recall, and it had more reference and allelic dropout than the other samples.
+
+Gentle filtering eliminated the false positives in Samples B and C and reduced those in Sample D from 15 to 1. Stringent filtering eliminated all false positives, but also increased the number of false negatives in every sample.
+
+Raw SNP calls produced the highest F1 scores for Samples A and C. Gentle filtering produced the highest F1 scores for Samples B and D.
+
+No indels were reported for any of the four samples under any filtering approach.
+
+### Output Files
+
+Raw evaluation: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/06_evaluation/joint_raw/`
+
+Gentle evaluation: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/06_evaluation/joint_gentle/`
+
+Stringent evaluation: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/06_evaluation/joint_stringent/`
+
+Each directory contains a `summary_all_runs.tsv` file and individual false-positive, false-negative, and genotype-confusion tables for each sample.
 
 
 ## Directory structure
