@@ -222,17 +222,12 @@ MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/te
 | C          | 100.00%      | 100.00%               | 16.44x         |
 | D          | 100.00%      | 100.00%               | 19.13x         |
 
+
 ## Step 4: Variant Calling (bcftools mpileup + call)
 
 ### Commands
 
-
-```
-## Step 4: Variant Calling (bcftools mpileup + call)
-
-### Commands
-
-```
+```bash
 ## I symbolically linked the sorted BAM files and their indexes from the alignment step into the 04_bcftools directory.
 
 ln -s ../03_bwamem2/*.sorted.bam .
@@ -243,7 +238,7 @@ ln -s ../03_bwamem2/*.sorted.bam.bai .
 ln -s /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa .
 ln -s /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa.fai .
 
-## I created a text file listing all four sorted BAM files for joint SNP calling.
+## I created a list of the four sorted BAM files to use for joint SNP calling.
 
 printf '%s\n' Sample_A.sorted.bam Sample_B.sorted.bam Sample_C.sorted.bam Sample_D.sorted.bam > bam_list.txt
 
@@ -268,29 +263,41 @@ bcftools view -H test2_data.raw.vcf.gz | wc -l
 
 ### Results
 
-Joint variant calling output file: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/04_bcftools/test2_data.raw.vcf.gz`
+Joint SNP calling output file: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/04_bcftools/test2_data.raw.vcf.gz`
+
+The VCF contains all four samples:
+
+- Sample_A.sorted.bam
+- Sample_B.sorted.bam
+- Sample_C.sorted.bam
+- Sample_D.sorted.bam
 
 Total variant records: **4,920**
 
-The joint VCF contains all four samples (A, B, C, and D). The 4,920 records represent variant sites across the jointly called dataset, rather than individual sample SNP counts.
+These are variant records across all four samples, not individual sample SNP counts.
 
 ## Step 5: Filtering (bcftools filter)
 
 ### Commands
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h2><span>Step 5: Filtering (bcftools filter)</span></h2><h3><span>Commands</span></h3><p><span>I am going to try a gentle filtering and more stringent filtering. (WARNING: These are different filters than what we have seen in class.)</span></p><p><span>Gentle: exclude variants with a QUAL less than 20 or less than 5 total read depth across all samples.</span></p><p><span>Stringent: exclude variants with a QUAL less than 30 or less than 10 total read depth across all samples or a site-level mapping quality of less than 40.</span></p><pre><code><span>## I symbolically linked the joint variant-calling VCF from Step 4 into the 05_filtering directory.
+I am going to try gentle filtering and more stringent filtering.
+
+Gentle: exclude variants with a QUAL less than 20 or less than 5 total read depth across all samples.
+
+Stringent: exclude variants with a QUAL less than 30 or less than 10 total read depth across all samples or a site-level mapping quality of less than 40.
+
+```bash
+## I symbolically linked the joint VCF from Step 4 into the 05_filtering directory.
 
 ln -s ../04_bcftools/test2_data.raw.vcf.gz .
 
-## I extracted the VCF header to correct the mapping quality (MQ) field declaration.
+## I extracted the VCF header.
 
-bcftools view -h test2_data.raw.vcf.gz &gt; test2_data.header.txt
+bcftools view -h test2_data.raw.vcf.gz > test2_data.header.txt
 
-## I changed the MQ field declaration from Integer to Float to resolve a bcftools header warning.
+## I corrected the MQ field declaration from Integer to Float to resolve a bcftools warning.
 
-sed -i '/^##INFO=&lt;ID=MQ,/s/Type=Integer/Type=Float/' test2_data.header.txt
+sed -i '/^##INFO=<ID=MQ,/s/Type=Integer/Type=Float/' test2_data.header.txt
 
 ## I applied the corrected header to the raw VCF.
 
@@ -302,7 +309,7 @@ bcftools reheader \
 ## I applied gentle filtering to the jointly called variants.
 
 bcftools filter \
-    -e 'QUAL&lt;20 || INFO/DP&lt;5' \
+    -e 'QUAL<20 || INFO/DP<5' \
     -Oz \
     -o test2_data.gentle.vcf.gz \
     test2_data.raw.corrected.vcf.gz
@@ -310,7 +317,7 @@ bcftools filter \
 ## I applied stringent filtering to the jointly called variants.
 
 bcftools filter \
-    -e 'QUAL&lt;30 || INFO/DP&lt;10 || INFO/MQ&lt;40' \
+    -e 'QUAL<30 || INFO/DP<10 || INFO/MQ<40' \
     -Oz \
     -o test2_data.stringent.vcf.gz \
     test2_data.raw.corrected.vcf.gz
@@ -319,25 +326,54 @@ bcftools filter \
 
 for filter in raw.corrected gentle stringent
 do
-    bcftools stats test2_data.${filter}.vcf.gz &gt; test2_data.${filter}.stats.txt
+    bcftools stats test2_data.${filter}.vcf.gz > test2_data.${filter}.stats.txt
 done
 
-## I counted the variant records remaining after each filtering approach.
+## I counted the total variant records for each filtering approach.
 
 for filter in raw.corrected gentle stringent
 do
     echo "$filter"
     bcftools view -H test2_data.${filter}.vcf.gz | wc -l
-done</span></code></pre><h3><span>Results</span></h3><p><span>bcftools stats report paths:</span></p><ul><li><p><span>Raw: </span><code><span>/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/test2_data.raw.corrected.stats.txt</span></code></p></li><li><p><span>Gentle: </span><code><span>/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/test2_data.gentle.stats.txt</span></code></p></li><li><p><span>Stringent: </span><code><span>/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/test2_data.stringent.stats.txt</span></code></p></li></ul>
-VCF | Total variant records | Records removed
--- | -- | --
-Raw | 4,920 | 0
-Gentle | 4,869 | 51
-Stringent | 4,774 | 146
+done
+```
 
-<p><span>The gentle filtering removed 51 variant records, while stringent filtering removed 146 records. The stringent filtering retained fewer variants because it used more restrictive thresholds.</span></p><p><span>These counts represent variant records across the joint dataset, not the number of SNPs identified in each individual sample.</span></p></body></html><!--EndFragment-->
-</body>
-</html>
+### Results
+
+bcftools stats report paths:
+
+Raw: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/test2_data.raw.corrected.stats.txt`
+
+Gentle: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/test2_data.gentle.stats.txt`
+
+Stringent: `/lustre/isaac24/proj/UTK0505/sydareev/analyses/test2/05_filtering/test2_data.stringent.stats.txt`
+
+| **VCF** | **Total variant records** | **Records removed** |
+|---|---:|---:|
+| Raw | 4,920 | 0 |
+| Gentle | 4,869 | 51 |
+| Stringent | 4,774 | 146 |
+
+The gentle filtering removed 51 variant records, while stringent filtering removed 146 variant records.
+
+These counts represent variant records across the jointly called dataset. The filtering was applied using site-level values across the samples.
+
+## Step 6: Evaluation Against the Truth Set
+
+### Commands
+
+Link to the provided evaluate_snps_v4.py and truth_snps.vcf. Find the precision, recall and F1 for gently filtered and stringently filtered SNP sets.
+
+```bash
+## I symbolically linked the evaluation script and truth SNP set into the 06_evaluation directory.
+
+ln -s /lustre/isaac24/proj/UTK0505/test2/check/evaluate_snps_v4.py .
+ln -s /lustre/isaac24/proj/UTK0505/test2/check/truth_snps.vcf .
+```
+
+### Results
+
+Evaluation of the revised joint SNP calls has not yet been completed.
 
 ## Step 6: Evaluation Against the Truth Set
 
