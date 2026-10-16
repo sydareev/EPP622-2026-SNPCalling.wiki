@@ -375,47 +375,6 @@ ln -s /lustre/isaac24/proj/UTK0505/test2/check/truth_snps.vcf .
 
 Evaluation of the revised joint SNP calls has not yet been completed.
 
-## Step 6: Evaluation Against the Truth Set
-
-### Commands
-
-Link to the provided evaluate_snps_v4.py and truth_snps.vcf. Find the precision, recall and F1 for gently filtered and stringently filtered SNP sets.
-
-Example of how to run evaluate_snps_v4.py:
-
-```bash
-python3 evaluate_snps_v4.py \
-    --truth truth_snps.vcf --calls <yourvcffile> \
-    --all-samples --tag strict --outdir outdir
-```
-
-```
-ln -s /lustre/isaac24/proj/UTK0505/test2/check/evaluate_snps_v4.py .
-ln -s /lustre/isaac24/proj/UTK0505/test2/check/truth_snps.vcf .
-
-ln -s ../04_bcftools/*.raw.bcf .
-ln -s ../05_filtering/*.gentle.bcf .
-ln -s ../05_filtering/*.stringent.bcf .
-
-for bcf in *.bcf
-do
-    vcf="${bcf%.bcf}.vcf"
-    bcftools view $bcf -Ov -o $vcf
-done
-
-for SAMPLE in A B C D
-do
-    for FILTER in raw gentle stringent
-    do
-        python3 evaluate_snps_v4.py \
-            --truth truth_snps.vcf \
-            --calls Sample_${SAMPLE}.${FILTER}.vcf \
-            --sample Sample_${SAMPLE}.sorted.bam \
-            --tag ${FILTER} \
-            --outdir Sample_${SAMPLE}_${FILTER}
-    done
-done
-```
 
 ## Directory structure
 
