@@ -766,35 +766,21 @@ From `this folder` that holds all my analysis, here is the directory structure (
 
 ```
 
-### Results
-
-| **Sample** | **Filter** | **TP** | **FP** | **FN** | **Precision** | **Recall** | **F1** |
-| ---------- | ---------- | ------ | ------ | ------ | ------------- | ---------- | ------ |
-| A          | raw        | 4,853  | 0      | 147    | 1.0000        | 0.9706     | 0.9851 |
-| A          | gentle     | 4,825  | 0      | 175    | 1.0000        | 0.9650     | 0.9822 |
-| A          | strict     | 4,724  | 0      | 276    | 1.0000        | 0.9448     | 0.9716 |
-| B          | raw        | 3,734  | 210    | 1,266  | 0.9468        | 0.7468     | 0.8350 |
-| B          | gentle     | 1,510  | 0      | 3,490  | 1.0000        | 0.3020     | 0.4639 |
-| B          | strict     | 54     | 0      | 4,946  | 1.0000        | 0.0108     | 0.0214 |
-| C          | raw        | 4,838  | 2      | 162    | 0.9996        | 0.9676     | 0.9833 |
-| C          | gentle     | 4,782  | 0      | 218    | 1.0000        | 0.9564     | 0.9777 |
-| C          | strict     | 4,552  | 0      | 448    | 1.0000        | 0.9104     | 0.9531 |
-| D          | raw        | 4,732  | 25     | 268    | 0.9947        | 0.9464     | 0.9700 |
-| D          | gentle     | 4,502  | 1      | 498    | 0.9998        | 0.9004     | 0.9475 |
-| D          | strict     | 4,223  | 0      | 777    | 1.0000        | 0.8446     | 0.9158 |
-
 ## Assignment Analysis - Questions to answer
 
 Minimum one paragraph each.
 
 > How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
 
-The four samples differed in both sequencing read count and read quality, which affected the accuracy of SNP calling. Samples A, C, and D each began with 1,609,300 reads, while Sample B contained only 321,860 reads. This resulted in lower sequencing coverage for Sample B compared to Sample A. Low coverage increases the likelihood of false negatives because there may be insufficient reads supporting an alternate allele for the variant caller to identify a true SNP. Although Samples A, C, and D had the same initial read count, their sequencing quality differed. Sample C contained adapter and poly-G contamination, which required trimming and reduced its effective coverage. Sample D contained low-quality base calls, increasing the chance that sequencing errors could be mistaken for genuine SNPs. Despite having relatively high coverage, Sample D produced 25 false-positive SNP calls, compared to zero in Sample A. These results demonstrate that read count determines the amount of evidence available for identifying variants, while read quality influences the reliability of that evidence.&#x20;
+
+The four samples differed in both sequencing read count and read quality, which affected the accuracy of SNP calling. Samples A, C, and D each began with 1,609,300 reads, while Sample B contained only 321,860 reads. This resulted in lower sequencing coverage for Sample B compared to Sample A. Low coverage increases the likelihood of false negatives because there may be insufficient reads supporting an alternate allele for the variant caller to identify a true SNP. Although Samples A, C, and D had the same initial read count, their sequencing quality differed. Sample C contained adapter and poly-G contamination, which required trimming and reduced its effective coverage. Sample D contained low-quality base calls, increasing the chance that sequencing errors could be mistaken for genuine SNPs. Despite having relatively high coverage, Sample D produced 15 false-positive SNP calls, compared to zero in Sample A. These results demonstrate that read count determines the amount of evidence available for identifying variants, while read quality influences the reliability of that evidence.
 
 
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
-Filtering can improve SNP-calling accuracy by removing low-confidence variants, but it can also eliminate real SNPs and increase the number of false negatives. The effectiveness of filtering varied between samples depending on their original sequencing quality issues. Sample A contained no false positives before filtering, so applying additional filters only increased the number of false negatives. Sample B had low sequencing coverage, making stringent filtering terrible. Gentle filtering eliminated all 210 false positives, but it also increased false negatives from 1,266 to 3,490. Stringent filtering was even more damaging, leaving only 54 true SNPs. Sample C contained adapter and poly-G contamination, and filtering eliminated its two false positives but also increased false negatives. Sample D contained low-quality sequencing reads, and gentle filtering reduced false positives from 25 to 1 while increasing false negatives from 268 to 498. These results demonstrate that filtering is beneficial when removing unreliable SNP calls is more important than retaining every genuine variant. However, filtering can be bad when thresholds are too restrictive for the available sequencing data, particularly in samples with low coverage. The appropriate level of filtering depends on whether minimizing false positives or minimizing false negatives is more important for the analysis.
+
+Filtering can improve SNP-calling accuracy by removing low-confidence variants, but it can also eliminate real SNPs and increase the number of false negatives. The effectiveness of filtering varied between samples depending on their original sequencing quality issues. Sample A contained no false positives before filtering, so applying additional filters only increased the number of false negatives from 125 in the raw calls to 136 with gentle filtering and 228 with stringent filtering. Sample B had low sequencing coverage, making stringent filtering less effective. Gentle filtering eliminated all 23 false positives while increasing false negatives only slightly, from 578 to 581. Stringent filtering also eliminated all false positives but increased false negatives to 653, reducing the number of true positives to 4,347. Sample C contained adapter and poly-G contamination, and gentle filtering eliminated its two false positives while increasing false negatives from 129 to 135. Sample D contained low-quality sequencing reads, and gentle filtering reduced false positives from 15 to 1 while increasing false negatives from 141 to 149. Gentle filtering produced the highest F1 scores for Samples B and D, while the raw calls produced the highest F1 scores for Samples A and C. These results demonstrate that filtering is beneficial when removing unreliable SNP calls is more important than retaining every genuine variant. However, filtering can be bad when thresholds are too restrictive for the available sequencing data, particularly in samples with low coverage. The appropriate level of filtering depends on whether minimizing false positives or minimizing false negatives is more important for the analysis.
+
 
 
 
