@@ -471,6 +471,7 @@ Each directory contains a `summary_all_runs.tsv` file and individual false-posit
 From `this folder` that holds all my analysis, here is the directory structure (paste the output of: `tree .`):
 
 ```
+
 .
 ├── 01_fastqc
 │   ├── multiqc_data
@@ -633,6 +634,7 @@ From `this folder` that holds all my analysis, here is the directory structure (
 │   ├── Sample_D.sorted.bam.bai
 │   └── Sample_D.stats.txt
 ├── 04_bcftools
+│   ├── bam_list.txt
 │   ├── sacCer3.fa -> /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa
 │   ├── sacCer3.fa.fai -> /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa.fai
 │   ├── Sample_A.pileup.bcf
@@ -654,7 +656,8 @@ From `this folder` that holds all my analysis, here is the directory structure (
 │   ├── Sample_D.raw.bcf
 │   ├── Sample_D.raw.stats.txt
 │   ├── Sample_D.sorted.bam -> ../03_bwamem2/Sample_D.sorted.bam
-│   └── Sample_D.sorted.bam.bai -> ../03_bwamem2/Sample_D.sorted.bam.bai
+│   ├── Sample_D.sorted.bam.bai -> ../03_bwamem2/Sample_D.sorted.bam.bai
+│   └── test2_data.raw.vcf.gz
 ├── 05_filtering
 │   ├── Sample_A.gentle.bcf
 │   ├── Sample_A.gentle.stats.txt
@@ -675,9 +678,59 @@ From `this folder` that holds all my analysis, here is the directory structure (
 │   ├── Sample_D.gentle.stats.txt
 │   ├── Sample_D.raw.bcf -> ../04_bcftools/Sample_D.raw.bcf
 │   ├── Sample_D.stringent.bcf
-│   └── Sample_D.stringent.stats.txt
+│   ├── Sample_D.stringent.stats.txt
+│   ├── test2_data.gentle.stats.txt
+│   ├── test2_data.gentle.vcf.gz
+│   ├── test2_data.header.txt
+│   ├── test2_data.raw.corrected.stats.txt
+│   ├── test2_data.raw.corrected.vcf.gz
+│   ├── test2_data.raw.vcf.gz -> ../04_bcftools/test2_data.raw.vcf.gz
+│   ├── test2_data.stringent.stats.txt
+│   └── test2_data.stringent.vcf.gz
 └── 06_evaluation
     ├── evaluate_snps_v4.py -> /lustre/isaac24/proj/UTK0505/test2/check/evaluate_snps_v4.py
+    ├── joint_gentle
+    │   ├── Sample_A_gentle_false_negatives.tsv
+    │   ├── Sample_A_gentle_false_positives.tsv
+    │   ├── Sample_A_gentle_genotype_confusion.tsv
+    │   ├── Sample_B_gentle_false_negatives.tsv
+    │   ├── Sample_B_gentle_false_positives.tsv
+    │   ├── Sample_B_gentle_genotype_confusion.tsv
+    │   ├── Sample_C_gentle_false_negatives.tsv
+    │   ├── Sample_C_gentle_false_positives.tsv
+    │   ├── Sample_C_gentle_genotype_confusion.tsv
+    │   ├── Sample_D_gentle_false_negatives.tsv
+    │   ├── Sample_D_gentle_false_positives.tsv
+    │   ├── Sample_D_gentle_genotype_confusion.tsv
+    │   └── summary_all_runs.tsv
+    ├── joint_raw
+    │   ├── Sample_A_raw_false_negatives.tsv
+    │   ├── Sample_A_raw_false_positives.tsv
+    │   ├── Sample_A_raw_genotype_confusion.tsv
+    │   ├── Sample_B_raw_false_negatives.tsv
+    │   ├── Sample_B_raw_false_positives.tsv
+    │   ├── Sample_B_raw_genotype_confusion.tsv
+    │   ├── Sample_C_raw_false_negatives.tsv
+    │   ├── Sample_C_raw_false_positives.tsv
+    │   ├── Sample_C_raw_genotype_confusion.tsv
+    │   ├── Sample_D_raw_false_negatives.tsv
+    │   ├── Sample_D_raw_false_positives.tsv
+    │   ├── Sample_D_raw_genotype_confusion.tsv
+    │   └── summary_all_runs.tsv
+    ├── joint_stringent
+    │   ├── Sample_A_stringent_false_negatives.tsv
+    │   ├── Sample_A_stringent_false_positives.tsv
+    │   ├── Sample_A_stringent_genotype_confusion.tsv
+    │   ├── Sample_B_stringent_false_negatives.tsv
+    │   ├── Sample_B_stringent_false_positives.tsv
+    │   ├── Sample_B_stringent_genotype_confusion.tsv
+    │   ├── Sample_C_stringent_false_negatives.tsv
+    │   ├── Sample_C_stringent_false_positives.tsv
+    │   ├── Sample_C_stringent_genotype_confusion.tsv
+    │   ├── Sample_D_stringent_false_negatives.tsv
+    │   ├── Sample_D_stringent_false_positives.tsv
+    │   ├── Sample_D_stringent_genotype_confusion.tsv
+    │   └── summary_all_runs.tsv
     ├── Sample_A_gentle
     │   ├── Sample_A_gentle_false_negatives.tsv
     │   ├── Sample_A_gentle_false_positives.tsv
@@ -762,7 +815,13 @@ From `this folder` that holds all my analysis, here is the directory structure (
     │   └── summary_all_runs.tsv
     ├── Sample_D.stringent.bcf -> ../05_filtering/Sample_D.stringent.bcf
     ├── Sample_D.stringent.vcf
+    ├── test2_data.gentle.vcf.gz -> ../05_filtering/test2_data.gentle.vcf.gz
+    ├── test2_data.raw.corrected.vcf.gz -> ../05_filtering/test2_data.raw.corrected.vcf.gz
+    ├── test2_data.raw.corrected.vcf.gz.tbi
+    ├── test2_data.raw.vcf.gz -> ../05_filtering/test2_data.raw.vcf.gz
+    ├── test2_data.stringent.vcf.gz -> ../05_filtering/test2_data.stringent.vcf.gz
     └── truth_snps.vcf -> /lustre/isaac24/proj/UTK0505/test2/check/truth_snps.vcf
+
 
 ```
 
