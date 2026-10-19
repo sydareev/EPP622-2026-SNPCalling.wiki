@@ -918,8 +918,8 @@ Variant calling result: False positive
 Explanation:
 
 In Sample B, the variant caller incorrectly identified a heterozygous C/G SNP (0/1) at position 1471213 on chromosome NC_001136.10. Looking at the aligned reads, only one read covered this position, and it supported the alternate allele G. The SNP also had a low quality score of 4.1. With only one read supporting the alternate allele, there was not enough evidence to determine whether it was a real SNP or a sequencing error. Like the previous false positive, this was likely caused by the extremely low sequencing coverage in Sample B.
-IGV screenshot:
 
+IGV screenshot:
 <img width="1536" height="710" alt="Sample_B_FP_1471213" src="https://github.com/user-attachments/assets/e6111cb6-6a4d-4e92-8c9e-1d07e2456880" />
 
 
